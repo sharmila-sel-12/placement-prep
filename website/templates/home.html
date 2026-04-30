@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Home — AI Interview Practice System{% endblock %}
+
+{% block content %}
+<div class="aips-hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9 col-xl-8 text-center">
+
+        <!-- Eyebrow label -->
+        <div class="hero-eyebrow">
+          <span class="eyebrow-badge">
+            <i class="bi bi-stars mr-1"></i>AI-Powered Mock Interviews
+          </span>
+        </div>
+
+        <!-- Heading -->
+        <h1 class="hero-title">
+          Start Your<br>
+          <span class="hero-title-accent">Interview Practice</span>
+        </h1>
+        <p class="hero-subtitle">
+          Choose a round, answer questions under real-time pressure,
+          and get instant AI feedback on your performance.
+        </p>
+
+        <!-- ✅ YOUR ORIGINAL FORM — action and method unchanged -->
+        <form action="{{ url_for('bot.home') }}" method="POST">
+          <div class="row g-4 mt-2 justify-content-center">
+
+            <!-- Technical -->
+            <div class="col-md-4">
+              <button class="mode-card mode-card--tech w-100" name="mode" value="technical" type="submit">
+                <div class="mode-card-icon">
+                  <i class="bi bi-code-slash"></i>
+                </div>
+                <div class="mode-card-body">
+                  <h3 class="mode-card-title">Technical</h3>
+                  <p class="mode-card-desc">Data structures, algorithms, OOP, system design &amp; more.</p>
+                  <div class="mode-card-meta">
+                    <span><i class="bi bi-question-circle mr-1"></i>5 Questions</span>
+                    <span><i class="bi bi-clock mr-1"></i>60 sec each</span>
+                  </div>
+                </div>
+                <div class="mode-card-arrow"><i class="bi bi-arrow-right-circle-fill"></i></div>
+              </button>
+            </div>
+
+            <!-- HR -->
+            <div class="col-md-4">
+              <button class="mode-card mode-card--hr w-100" name="mode" value="hr" type="submit">
+                <div class="mode-card-icon">
+                  <i class="bi bi-people-fill"></i>
+                </div>
+                <div class="mode-card-body">
+                  <h3 class="mode-card-title">HR Interview</h3>
+                  <p class="mode-card-desc">Behavioral, situational, and soft-skill questions.</p>
+                  <div class="mode-card-meta">
+                    <span><i class="bi bi-question-circle mr-1"></i>5 Questions</span>
+                    <span><i class="bi bi-clock mr-1"></i>60 sec each</span>
+                  </div>
+                </div>
+                <div class="mode-card-arrow"><i class="bi bi-arrow-right-circle-fill"></i></div>
+              </button>
+            </div>
+
+            <!-- Aptitude -->
+            <div class="col-md-4">
+              <button class="mode-card mode-card--apt w-100" name="mode" value="aptitude" type="submit">
+                <div class="mode-card-icon">
+                  <i class="bi bi-lightning-charge-fill"></i>
+                </div>
+                <div class="mode-card-body">
+                  <h3 class="mode-card-title">Aptitude Test</h3>
+                  <p class="mode-card-desc">Quantitative, logical reasoning, and verbal ability.</p>
+                  <div class="mode-card-meta">
+                    <span><i class="bi bi-question-circle mr-1"></i>20 Questions</span>
+                    <span><i class="bi bi-clock mr-1"></i>60 sec each</span>
+                  </div>
+                </div>
+                <div class="mode-card-arrow"><i class="bi bi-arrow-right-circle-fill"></i></div>
+              </button>
+            </div>
+
+          </div>
+        </form>
+        <!-- ✅ END FORM -->
+
+        <!-- Stats strip -->
+        <div class="stats-strip mt-5">
+          <div class="stat-item">
+            <span class="stat-number">3</span>
+            <span class="stat-label">Interview Modes</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">AI</span>
+            <span class="stat-label">Powered Feedback</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">∞</span>
+            <span class="stat-label">Practice Attempts</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

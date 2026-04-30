@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Login — AIPS{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-sm-10 col-md-7 col-lg-5">
+
+      <div class="auth-card">
+
+        <!-- Brand icon -->
+        <div class="auth-card-brand">
+          <i class="bi bi-cpu-fill"></i>
+        </div>
+
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-subtitle">Login to continue your interview practice</p>
+
+        <!-- ✅ YOUR ORIGINAL FORM — method="post" unchanged -->
+        <form method="post">
+
+          <!-- ✅ YOUR ORIGINAL email field — name="email" unchanged -->
+          <div class="aips-field">
+            <label class="aips-label" for="email">Email Address</label>
+            <div class="aips-input-wrap">
+              <i class="bi bi-envelope-fill aips-input-icon"></i>
+              <input
+                type="email"
+                class="aips-input"
+                id="email"
+                name="email"
+                placeholder="Enter email"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- ✅ YOUR ORIGINAL password field — name="password" unchanged -->
+          <div class="aips-field">
+            <label class="aips-label" for="password">Password</label>
+            <div class="aips-input-wrap">
+              <i class="bi bi-lock-fill aips-input-icon"></i>
+              <input
+                type="password"
+                class="aips-input"
+                id="password"
+                name="password"
+                placeholder="Enter Password"
+                required
+              />
+              <button type="button" class="aips-pw-toggle" onclick="togglePw()">
+                <i class="bi bi-eye-slash" id="eyeIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ✅ YOUR ORIGINAL submit button unchanged -->
+          <button type="submit" class="btn aips-btn-submit w-100 mt-3">
+            <i class="bi bi-box-arrow-in-right mr-2"></i>Login
+          </button>
+
+        </form>
+
+        <p class="auth-switch">
+          Don't have an account? <a href="/sign-up">Sign Up</a>
+        </p>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function togglePw() {
+  const input = document.getElementById('password');
+  const icon  = document.getElementById('eyeIcon');
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.className = 'bi bi-eye';
+  } else {
+    input.type = 'password';
+    icon.className = 'bi bi-eye-slash';
+  }
+}
+</script>
+{% endblock %}

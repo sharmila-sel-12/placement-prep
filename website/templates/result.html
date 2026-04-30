@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Results — AIPS{% endblock %}
+
+{% block content %}
+<div class="result-wrapper">
+  <div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+
+      <!-- Score hero card -->
+      <div class="score-hero-card">
+
+        <!-- Decorative dots -->
+        <div class="score-confetti" aria-hidden="true">
+          {% for i in range(12) %}<span class="confetti-dot"></span>{% endfor %}
+        </div>
+
+        <div class="score-hero-inner">
+          <p class="score-label">YOUR FINAL SCORE</p>
+
+          <!-- ✅ YOUR ORIGINAL score variable unchanged -->
+          <div class="score-display">
+            <span class="score-number">{{ score }}</span>
+          </div>
+
+          <!-- Verdict based on score -->
+          <p class="score-verdict
+            {% if score >= 15 %}verdict-great
+            {% elif score >= 8 %}verdict-ok
+            {% else %}verdict-low{% endif %}">
+            {% if score >= 15 %}🎉 Excellent Performance!
+            {% elif score >= 8 %}👍 Good Effort. Keep Practicing!
+            {% else %}💪 Keep Practicing. You'll Get There!{% endif %}
+          </p>
+        </div>
+
+      </div>
+
+      <!-- ✅ YOUR ORIGINAL if mode != "aptitude" condition unchanged -->
+      {% if mode != "aptitude" %}
+      <div class="feedback-section">
+
+        <div class="feedback-section-header">
+          <i class="bi bi-robot mr-2"></i>
+          <h3>AI Feedback</h3>
+        </div>
+
+        <!-- ✅ YOUR ORIGINAL feedback_list loop unchanged -->
+        {% for fb in feedback_list %}
+        <div class="feedback-card" style="animation-delay: {{ loop.index0 * 0.08 }}s">
+
+          <div class="feedback-card-header">
+            <span class="feedback-q-badge">Q{{ loop.index }}</span>
+            <span class="feedback-q-text">Question {{ loop.index }}</span>
+          </div>
+
+          <div class="feedback-card-body">
+            <!-- ✅ YOUR ORIGINAL fb variable unchanged -->
+            <p class="feedback-text">{{ fb }}</p>
+          </div>
+
+        </div>
+        {% endfor %}
+
+      </div>
+      {% endif %}
+
+      <!-- CTA Buttons -->
+      <div class="result-actions">
+
+        <!-- ✅ YOUR ORIGINAL href="/" unchanged -->
+        <a href="/" class="btn aips-btn-retry">
+          <i class="bi bi-arrow-repeat mr-2"></i>Take Interview Again
+        </a>
+
+        <a href="/" class="btn aips-btn-home">
+          <i class="bi bi-house-fill mr-2"></i>Go Home
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

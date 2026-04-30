@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Interview — AIPS{% endblock %}
+
+{% block content %}
+<div class="interview-wrapper">
+  <div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+
+      <!-- Header -->
+      <div class="interview-header">
+        <div class="interview-mode-badge">
+          <i class="bi bi-cpu mr-1"></i>Interview Round
+        </div>
+        <h2 class="interview-round-title">Interview Round</h2>
+      </div>
+
+      <!-- Progress meta row -->
+      <div class="progress-meta-row">
+        <div class="progress-label">
+          <!-- ✅ YOUR ORIGINAL VARIABLES unchanged -->
+          <span class="q-label">QUESTION</span>
+          <span class="q-counter">{{ q_no + 1 }} <span class="q-total">/ {{ total }}</span></span>
+        </div>
+        <div class="timer-block" id="timerBlock">
+          <i class="bi bi-hourglass-split mr-1"></i>
+          <span>Time Left:</span>
+          <!-- ✅ YOUR ORIGINAL TIMER SPAN unchanged -->
+          <span id="timer" class="timer-value">60</span>
+          <span>sec</span>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <!-- ✅ YOUR ORIGINAL progress variable unchanged -->
+      <div class="aips-progress-wrap">
+        <div class="aips-progress-bar" style="width: {{ progress }}%">
+          <span class="progress-pct">{{ progress }}%</span>
+        </div>
+      </div>
+
+      <!-- Question card -->
+      <div class="question-card">
+        <div class="question-card-inner">
+          <div class="q-number-pill">Q{{ q_no + 1 }}</div>
+
+          <!-- ✅ YOUR ORIGINAL FORM unchanged -->
+          <form method="POST">
+
+            <!-- ✅ YOUR ORIGINAL question variable unchanged -->
+            <p class="question-text">{{ question }}</p>
+
+            {% if options %}
+              <!-- ✅ YOUR ORIGINAL options loop unchanged -->
+              <div class="options-group">
+                {% for option in options %}
+                <label class="option-label">
+                  <input type="radio" name="answer" value="{{ option }}" class="option-radio">
+                  <span class="option-text">{{ option }}</span>
+                </label>
+                {% endfor %}
+              </div>
+
+            {% else %}
+              <!-- ✅ YOUR ORIGINAL textarea unchanged -->
+              <div class="textarea-wrap">
+                <textarea name="answer" class="aips-textarea"
+                          placeholder="Type your answer here…"
+                          rows="5" required></textarea>
+                <div class="textarea-footer">
+                  <span class="char-count" id="charCount">0 characters</span>
+                </div>
+              </div>
+            {% endif %}
+
+            <!-- Action buttons -->
+            <div class="interview-actions">
+              <button type="submit" class="btn aips-btn-next">
+                <i class="bi bi-arrow-right-circle-fill mr-2"></i>
+                {% if q_no + 1 == total %}Finish{% else %}Next{% endif %}
+              </button>
+
+              <!-- ✅ YOUR ORIGINAL stop link with confirm dialog unchanged -->
+              <a href="/result" class="btn aips-btn-stop"
+                 onclick="return confirm('Are you sure you want to stop the interview?')">
+                <i class="bi bi-stop-circle-fill mr-2"></i>Stop Interview
+              </a>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ✅ YOUR ORIGINAL TIMER SCRIPT unchanged -->
+<script>
+let timeLeft = 60;
+
+let timer = setInterval(function(){
+  document.getElementById("timer").innerHTML = timeLeft;
+
+  // Turn urgent red styling when <= 10 seconds
+  if(timeLeft <= 10){
+    document.getElementById("timerBlock").classList.add("timer-urgent");
+  }
+
+  timeLeft--;
+
+  if(timeLeft < 0){
+    clearInterval(timer);
+    document.forms[0].submit();
+  }
+}, 1000);
+
+// Character counter for textarea
+const ta = document.querySelector('.aips-textarea');
+const cc = document.getElementById('charCount');
+if(ta && cc){
+  ta.addEventListener('input', function(){
+    cc.textContent = ta.value.length + ' characters';
+  });
+}
+
+// Highlight selected option
+document.querySelectorAll('.option-radio').forEach(function(radio){
+  radio.addEventListener('change', function(){
+    document.querySelectorAll('.option-label').forEach(function(l){
+      l.classList.remove('selected');
+    });
+    radio.closest('.option-label').classList.add('selected');
+  });
+});
+</script>
+{% endblock %}
